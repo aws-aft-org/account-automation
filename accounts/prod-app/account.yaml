@@ -1,0 +1,15 @@
+region = "eu-central-1"
+account_name: prod-app
+
+email: aws-prod-app@company.com
+
+organizational_unit: Production
+
+budget: 20
+
+region: eu-central-1
+
+permission_sets:
+  - DeveloperAccess
+  - ReadOnlyAccess
+  - AdminAccess

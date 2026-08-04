@@ -1,0 +1,53 @@
+stages:
+  - validate
+  - plan
+  - deploy
+
+
+default:
+  image:
+    name: hashicorp/terraform:1.9.8
+    entrypoint: [""]
+  tags:
+    - protected
+
+.approval_required:
+  rules:
+    - if: '$CI_MERGE_REQUEST_APPROVED == "true"'
+      when: always
+    - when: never
+
+
+trivy_scan:
+  stage: validate
+  image: 
+    name: aquasec/trivy:latest
+    entrypoint: [""]
+  script:
+    - echo "Running Trivy security scan on IaC modules..."
+    - trivy config --severity HIGH,CRITICAL ./modules/
+  extends: .approval_required
+
+
+terraform-plan:
+  stage: plan
+  script:
+    - cd terraform
+    - terraform init
+    - terraform plan -out=tfplan
+  artifacts:
+    paths:
+      - tfplan
+  extends: .approval_required
+
+terraform-apply:
+  stage: apply
+  needs:
+  - job: terraform-plan
+    artifacts: true
+  script:
+    - cd terraform
+    - terraform init
+    - terraform apply -auto-approve tfplan
+  extends: .approval_required
+  

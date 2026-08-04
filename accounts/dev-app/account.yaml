@@ -1,0 +1,13 @@
+account_name: dev-app
+
+email: aws-dev-app@company.com
+
+organizational_unit: Development
+
+budget: 10
+
+region: eu-central-1
+
+permission_sets:
+  - DeveloperAccess
+  - ReadOnlyAccess
